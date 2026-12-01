@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101d24">
+  <meta name="description" content="愿你这个冬天，有暖灯可归，有好事可等。点开拆一份圣诞祝福。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="圣诞快乐 · 一封雪夜来信">
+  <meta property="og:description" content="愿你这个冬天，有暖灯可归，有好事可等。点开拆一份圣诞祝福。">
+  <meta property="og:url" content="https://study-debug.github.io/snow-letter-christmas-26/">
+  <meta property="og:image" content="https://study-debug.github.io/snow-letter-christmas-26/share-cover.jpg">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="640">
+  <meta itemprop="image" content="https://study-debug.github.io/snow-letter-christmas-26/share-cover.jpg">
+  <link rel="image_src" href="https://study-debug.github.io/snow-letter-christmas-26/share-cover.jpg">
+  <title>圣诞快乐 · 一封雪夜来信</title>
+  <link rel="stylesheet" href="card.css">
+  <script src="card.js" defer></script>
+</head>
+<body>
+  <div id="snow" class="snow" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span aria-hidden="true">✦</span> 雪夜来信</div>
+      <button class="snow-toggle" type="button" id="snow-toggle" aria-pressed="true">
+        <span aria-hidden="true">❄</span> 飘雪
+      </button>
+    </header>
+
+    <article class="card">
+      <div class="art">
+        <img src="christmas.webp" alt="积雪的松林里，圣诞树和木屋亮着暖灯" width="1024" height="1280" fetchpriority="high">
+      </div>
+      <div class="card-body">
+        <p class="letter-date">十二月二十五日</p>
+        <div class="headline">
+          <p id="recipient">亲爱的你：</p>
+          <h1>圣诞快乐</h1>
+        </div>
+        <p class="opening">愿你这个冬天，有暖灯可归，有好事可等。忙了一整年，也记得给自己留一点时间，泡杯热茶，慢慢过个圣诞。</p>
+        <p id="letter-signature" class="letter-signature">雪夜来信 敬上</p>
+        <button class="button primary" type="button" id="open-gift">
+          <span class="envelope small" aria-hidden="true"></span> 拆开随信红包
+        </button>
+        <button class="button secondary" type="button" id="open-share">转寄给朋友</button>
+        <button class="text-button" type="button" id="edit-card">写一封自己的信</button>
+      </div>
+    </article>
+  </main>
+
+  <dialog id="wish" aria-labelledby="wish-title">
+    <div class="modal">
+      <button class="close" type="button" data-close aria-label="关闭祝福">×</button>
+      <div class="gift-mark" aria-hidden="true"><span class="envelope large"></span></div>
+      <h2 id="wish-title">给你的圣诞祝福</h2>
+      <p id="wish-message" class="wish-message"></p>
+      <p id="wish-sender" class="wish-sender" hidden></p>
+      <button class="button primary" type="button" id="copy-wish">复制祝福</button>
+    </div>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="modal">
+      <button class="close" type="button" data-close aria-label="关闭制作贺卡">×</button>
+      <h2 id="editor-title">写一封自己的信</h2>
+      <form id="card-form">
+        <div class="field-pair">
+          <label>收件人<input id="to" maxlength="24" placeholder="亲爱的你"></label>
+          <label>落款<input id="from" maxlength="24" placeholder="选填"></label>
+        </div>
+        <label>红包里的祝福<textarea id="message" rows="4" maxlength="180" placeholder="写下想对 TA 说的话"></textarea></label>
+        <button class="button primary" type="submit">生成专属链接</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="share" aria-labelledby="share-title">
+    <div class="modal">
+      <button class="close" type="button" data-close aria-label="关闭分享">×</button>
+      <h2 id="share-title">把祝福发给朋友</h2>
+      <p id="share-help" class="helper"></p>
+      <div class="share-actions">
+        <label>贺卡链接<input id="share-url" type="url" readonly></label>
+        <button class="button primary" type="button" id="copy-link">复制贺卡链接</button>
+        <button class="button secondary" type="button" id="system-share" hidden>系统分享</button>
+        <p id="share-feedback" class="helper" role="status" hidden></p>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="status" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
